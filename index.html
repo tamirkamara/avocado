@@ -1,44 +1,400 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <title>אבוקדו כמרה</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            direction: rtl;
-            text-align: right;
-            background: #f8f8f8;
-            margin: 0;
-            padding: 0;
-        }
-        .container {
-            max-width: 600px;
-            margin: 40px auto;
-            background: #fff;
-            border-radius: 8px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.07);
-            padding: 32px;
-        }
-        img {
-            max-width: 100%;
-            height: auto;
-            display: block;
-            margin: 0 auto 24px auto;
-        }
-        h1 {
-            color: #388e3c;
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <title>אבוקדו טרי משק כמרה</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Nunito+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-main: #fdeee0;
+      --bg-light: #fff7f0;
+      --accent: #f7693e;
+      --accent-soft: #ffe1d5;
+      --text-main: #184433;
+      --text-muted: #6d7a74;
+      --pill-bg: #ffe1d5;
+      --icon-bg: #ffb98f;
+      --border-soft: #f2d6c3;
+      --max-width: 1120px;
+      --radius-pill: 999px;
+      --radius-card: 24px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Nunito Sans", Arial, sans-serif;
+      background: var(--bg-main);
+      color: var(--text-main);
+      direction: rtl;
+      text-align: right;
+      line-height: 1.6;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* LAYOUT WRAPPER */
+    .page {
+      min-height: 100vh;
+      background: var(--bg-main);
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* HEADER */
+    header {
+      padding: 1.75rem 0 1.25rem;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-weight: 700;
+      font-size: 1.1rem;
+      text-transform: uppercase;
+    }
+
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      color: #fff;
+    }
+
+    .nav-contact {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .nav-contact-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--border-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #fff;
+    }
+
+    /* HERO SECTION */
+    .hero {
+      padding: 1rem 0 4rem;
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    /* Mirroring the layout */
+    .hero-image-wrap {
+      order: -1; /* Moves image to the RIGHT in RTL flow */
+      justify-self: start;
+    }
+
+    .hero-text {
+      justify-self: end;
+    }
+
+    .hero-pill {
+      display: inline-block;
+      padding: 0.34rem 0.9rem;
+      border-radius: var(--radius-pill);
+      background: var(--pill-bg);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 1.75rem;
+    }
+
+    .hero-heading {
+      font-family: "DM Serif Display";
+      font-size: clamp(2.6rem, 3.4vw + 1.2rem, 3.6rem);
+      line-height: 1.1;
+      margin-bottom: 1.75rem;
+    }
+
+    .hero-subtext {
+      max-width: 30rem;
+      font-size: 1rem;
+      color: var(--text-muted);
+      margin-bottom: 2.25rem;
+    }
+
+    .hero-cta {
+      padding: 0.9rem 1.9rem;
+      border-radius: var(--radius-pill);
+      background: var(--accent);
+      font-weight: 700;
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 14px 30px rgba(247, 105, 62, 0.35);
+    }
+
+    .hero-image-frame {
+      border-radius: 55% 45% 55% 45%;
+      overflow: hidden;
+      background: #dbece1;
+      border: 8px solid #fff;
+      box-shadow: 0 22px 55px rgba(23, 50, 37, 0.28);
+    }
+
+    .hero-badge {
+      position: absolute;
+      bottom: -18px;
+      left: 26px; /* Mirrored from right → left */
+      background: white;
+      padding: 0.75rem 1.1rem;
+      border-radius: 16px;
+      display: flex;
+      gap: 0.6rem;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+      font-size: 0.82rem;
+    }
+
+    .hero-badge-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--icon-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* INFO STRIP */
+    .info-strip {
+      background: #fff;
+      padding: 2.4rem 0 3rem;
+      border-radius: 26px 26px 0 0;
+    }
+
+    .info-strip-inner {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.8rem;
+      text-align: center;
+    }
+
+    .info-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 999px;
+      background: var(--bg-light);
+      border: 1px solid var(--border-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 0.4rem;
+      font-size: 1.3rem;
+    }
+
+    /* ABOUT */
+    .about {
+      background: #fff;
+      padding: 3.5rem 0 4.5rem;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
+      align-items: start;
+    }
+
+    .about-list li {
+      padding-right: 1.4rem;
+      margin-bottom: 0.55rem;
+      position: relative;
+    }
+
+    .about-list li::before {
+      content: "";
+      position: absolute;
+      right: 0;
+      top: 0.6rem;
+      width: 7px;
+      height: 7px;
+      background: var(--accent);
+      border-radius: 50%;
+    }
+
+    /* FOOTER */
+    footer {
+      background: #14362a;
+      color: #f5f5f5;
+      padding: 2rem 0;
+      font-size: 0.9rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 900px) {
+      .hero-inner {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-image-wrap {
+        order: 0;
+        justify-self: center;
+      }
+    }
+  </style>
 </head>
+
 <body>
-    <div class="container">
-        <img src="image.jpeg" alt="אבוקדו" />
-        <h1>ברוכים הבאים למשק כמרה</h1>
-        <h2>אנו מגדלים אבוקדו משובח ומוכרים ברחבי הארץ</h2>
-        <p>
-            זהו עמוד סטטי לדוגמה עבור אתר אבוקדו. ניתן להחליף את התמונה למעלה בתמונה שתרצה להציג.
-        </p>
-    </div>
+  <div class="page">
+    <!-- HEADER -->
+    <header>
+      <div class="container nav">
+        <a href="#" class="brand">
+          <div class="brand-logo">🥑</div>
+        אבוקדו כמרה
+        </a>
+
+        <a href="#" class="brand">
+          <div class="brand-logo"><img src="images/avocado export_small.png" alt="Avocado Logo"></div>
+        אבוקדו כמרה
+        </a>
+
+        <div class="nav-contact">
+          <div class="nav-contact-icon">✉️</div>
+          <a href="mailto:avocado@kamarafamily.com">avocado@kamarafamily.com</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-inner">
+
+        <!-- RIGHT SIDE IMAGE (RTL ORDER) -->
+        <div class="hero-image-wrap">
+          <div class="hero-image-frame">
+            <img src="images/avocado.jpg" alt="עצי אבוקדו במשק">
+          </div>
+        </div>
+
+        <!-- LEFT SIDE TEXT -->
+        <div class="hero-text">
+          <div class="hero-pill">מטעי האבוקדו שלנו</div>
+
+          <h1 class="hero-heading">
+            אבוקדו טרי מהמשק<br>
+            ישר מהעץ - אליכם הביתה.
+          </h1>
+
+          <p class="hero-subtext">
+            במשק המשפחתי שלנו אנו קוטפים כל אבוקדו רק כשהוא מוכן באמת. טרי, עשיר וקרמי - ישירות מהמטע לביתכם.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- INFO STRIP -->
+    <section class="info-strip">
+      <div class="container info-strip-inner">
+        <div>
+          <div class="info-icon">📍</div>
+          <h4>איפה אנחנו?</h4>
+          בשרון הירוק, אזור מושלם לגידול אבוקדו.
+        </div>
+
+        <div>
+          <div class="info-icon">⏰</div>
+          <h4>עונות קטיף</h4>
+          קטיף שבועי מחודש נובמבר ועד אפריל.
+        </div>
+
+        <div>
+          <div class="info-icon">📦</div>
+          <h4>איך זה עובד?</h4>
+          אנחנו מחלקים דרך קבוצות המאורגנות בכל אזור המרכז. <a href="mailto:avocado@kamarafamily.com">כתבו לנו</a> ונמצא את הקבוצה הקרובה אליכם.
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about">
+      <div class="container">
+        <h2 style="text-align:center;">למה האבוקדו שלנו שונה?</h2>
+
+        <div class="about-grid">
+          <div>
+            <p>אנחנו דור רביעי של חקלאים המגדלים אבוקדו באהבה. המשק שלנו קטן, כל עץ מקבל טיפול אישי, וכל פרי נקטף רק כשהוא מוכן.</p>
+            <p>טעם מיוחד שלא מקבלים מהסופר, בהתחייבות - תבדקו אותנו!</p>
+            <ul class="about-list">
+              <li>זני האס ואטינגר בעונתם</li>
+              <li>גידול ידידותי לסביבה</li>
+              <li>מינימום פלסטיק באריזה</li>
+              <li>עבודה ישראלית משפחתית</li>
+            </ul>
+          </div>
+
+          <div>
+            <p>אנו מגדלים גם הדרים מיוחדים ובעונה המתאימה נשמח להציע לכם לטעום.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="container footer-inner">
+        <div>© <span id="year"></span> אבוקדו כמרה</div>
+        <div>
+          <a href="mailto:avocado@kamarafamily.com">צור קשר</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
 </body>
 </html>
