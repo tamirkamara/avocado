@@ -91,6 +91,18 @@
       justify-content: center;
       font-size: 1.4rem;
       color: #fff;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .brand-logo:hover {
+      transform: scale(1.1);
+    }
+
+    .brand-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
     }
 
     .nav-contact {
@@ -277,6 +289,75 @@
       flex-wrap: wrap;
     }
 
+    /* MODAL OVERLAY */
+    .logo-modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.85);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .logo-modal.active {
+      display: flex;
+      opacity: 1;
+    }
+
+    .logo-modal-content {
+      position: relative;
+      max-width: 90vw;
+      max-height: 90vh;
+      background: white;
+      border-radius: 16px;
+      padding: 2rem;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+      transform: scale(0.9);
+      transition: transform 0.3s ease;
+    }
+
+    .logo-modal.active .logo-modal-content {
+      transform: scale(1);
+    }
+
+    .logo-modal-image {
+      width: 100%;
+      height: auto;
+      max-width: 600px;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .logo-modal-close {
+      position: absolute;
+      top: -12px;
+      right: -12px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: white;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      transition: transform 0.2s ease;
+    }
+
+    .logo-modal-close:hover {
+      transform: scale(1.1);
+    }
+
     @media (max-width: 900px) {
       .hero-inner {
         grid-template-columns: 1fr;
@@ -285,6 +366,21 @@
       .hero-image-wrap {
         order: 0;
         justify-self: center;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .logo-modal-content {
+        padding: 1rem;
+        max-width: 95vw;
+      }
+
+      .logo-modal-close {
+        top: -10px;
+        right: -10px;
+        width: 32px;
+        height: 32px;
+        font-size: 1.3rem;
       }
     }
   </style>
@@ -296,13 +392,13 @@
     <header>
       <div class="container nav">
         <a href="#" class="brand">
-          <div class="brand-logo"><img src="images/avocado export_small.png" alt="Avocado Logo"></div>
+          <div class="brand-logo" id="logoTrigger"><img src="images/avocado export_small.png" alt="Avocado Logo"></div>
         אבוקדו כמרה
         </a>
 
         <div class="nav-contact">
           <div class="nav-contact-icon">✉️</div>
-          <a href="mailto:avocado@kamarafamily.com">avocado@kamarafamily.com</a>
+          <a href="mailto:avocado@kamarafamily.com">כתבו לנו</a>
         </div>
       </div>
     </header>
@@ -389,8 +485,50 @@
     </footer>
   </div>
 
+  <!-- LOGO MODAL -->
+  <div class="logo-modal" id="logoModal">
+    <div class="logo-modal-content">
+      <button class="logo-modal-close" id="closeModal" aria-label="סגור">×</button>
+      <img src="images/avocado export_small.png" alt="Avocado Logo Full Size" class="logo-modal-image">
+    </div>
+  </div>
+
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Logo modal functionality
+    const logoTrigger = document.getElementById('logoTrigger');
+    const logoModal = document.getElementById('logoModal');
+    const closeModal = document.getElementById('closeModal');
+
+    // Open modal
+    logoTrigger.addEventListener('click', function(e) {
+      e.preventDefault();
+      logoModal.classList.add('active');
+      document.body.style.overflow = 'hidden'; // Prevent scrolling
+    });
+
+    // Close modal on button click
+    closeModal.addEventListener('click', function() {
+      logoModal.classList.remove('active');
+      document.body.style.overflow = '';
+    });
+
+    // Close modal on backdrop click
+    logoModal.addEventListener('click', function(e) {
+      if (e.target === logoModal) {
+        logoModal.classList.remove('active');
+        document.body.style.overflow = '';
+      }
+    });
+
+    // Close modal on Escape key
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && logoModal.classList.contains('active')) {
+        logoModal.classList.remove('active');
+        document.body.style.overflow = '';
+      }
+    });
   </script>
 </body>
 </html>
